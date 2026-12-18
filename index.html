@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f4">
+  <title>For Aardra ♡ | A Christmas Surprise</title>
+  <style>
+    :root{--pink:#ff6f91;--deep:#c9184a;--rose:#ffb3c6;--cream:#fff8f5;--ink:#5b1830}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#ffe0e9 0,transparent 30%),radial-gradient(circle at 90% 10%,#ffd6df 0,transparent 28%),linear-gradient(145deg,#fff7f8,#ffe9ef 55%,#fff4f1);overflow-x:hidden}
+    button{font:inherit}
+    .snow,.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .flake{position:absolute;top:-20px;color:#fff;font-size:14px;opacity:.85;animation:fall linear infinite;text-shadow:0 1px 4px #e88da5}
+    @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+    .wrap{position:relative;z-index:1;max-width:850px;margin:auto;padding:24px 18px 70px}
+    .topline{text-align:center;letter-spacing:4px;text-transform:uppercase;font:11px Arial,sans-serif;color:#b84a69;margin:12px 0 22px}
+    .hero{text-align:center;padding:44px 20px 34px}
+    .badge{display:inline-block;padding:8px 15px;border:1px solid #f4a5b9;border-radius:30px;background:#ffffff9c;font:12px Arial,sans-serif;letter-spacing:1px;color:#a83256}
+    h1{font-size:clamp(42px,9vw,76px);line-height:1.02;margin:22px 0 12px;color:var(--deep);font-weight:normal}
+    .script{font-style:italic;color:#9e4761;font-size:clamp(18px,4vw,23px)}
+    .hero p{font:15px/1.8 Arial,sans-serif;color:#875064;max-width:510px;margin:18px auto 25px}
+    .btn{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(120deg,#ff7898,#d6295b);color:white;box-shadow:0 9px 22px #d6295b35;cursor:pointer;transition:.2s;font: bold 14px Arial,sans-serif;letter-spacing:.3px}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px #d6295b45}
+    .btn.secondary{background:#fff;color:#b32351;border:1px solid #f2a2b8;box-shadow:none}
+    .music-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:13px}
+    .divider{display:flex;align-items:center;gap:15px;color:#d35d7c;justify-content:center;margin:18px 0}
+    .divider:before,.divider:after{content:"";height:1px;width:65px;background:#efb0c0}
+    .letter-card{max-width:690px;margin:20px auto 0;background:#fffdfbdf;border:1px solid #f5c2cf;border-radius:22px;padding:clamp(23px,5vw,48px);box-shadow:0 18px 55px #a82b4a14;display:none;animation:appear .8s ease both}
+    .letter-card.show{display:block}
+    @keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .letter-head{text-align:center;color:#c62e5a}
+    .letter-head .small{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}
+    .letter-head h2{font-size:34px;font-weight:normal;margin:10px 0}
+    .letter-body{font-size:17px;line-height:1.95;color:#673448;white-space:pre-line;margin-top:25px}
+    .sign{text-align:right;font-style:italic;font-size:22px;color:#bd315a;margin-top:26px}
+    .surprise{max-width:690px;margin:28px auto 0;text-align:center;padding:25px 18px}
+    .surprise h2{font-size:clamp(27px,6vw,39px);font-weight:normal;color:#bf2855}
+    .secret{display:none;margin:20px auto 0;padding:24px;background:#fff9fb;border:1px dashed #e58aa4;border-radius:18px;max-width:560px;font-size:18px;line-height:1.8;animation:appear .7s ease both}
+    .secret.show{display:block}
+    .heart-btn{font-size:15px}
+    footer{text-align:center;margin-top:45px;color:#a75b71;font:12px/1.8 Arial,sans-serif}
+    .floating-heart{position:fixed;bottom:-30px;z-index:3;pointer-events:none;animation:rise 4.5s ease-in forwards}
+    @keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+    @media(max-width:520px){.hero{padding-top:32px}.letter-body{font-size:16px}.wrap{padding-left:13px;padding-right:13px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="topline">A little Christmas magic · made with love</div>
+    <header class="hero">
+      <span class="badge">🎄 A CHRISTMAS SURPRISE FOR YOU 🎄</span>
+      <h1>Hey, Aardra ♡</h1>
+      <div class="script">There's a little something I made just for you...</div>
+      <p>Not a big present wrapped in shiny paper — just a small corner of the internet holding a few words from my heart.</p>
+      <button class="btn" id="openLetter">Open your letter 💌</button>
+      <div class="music-row">
+        <button class="btn secondary" id="musicBtn" aria-pressed="false">♫ Play soft music</button>
+      </div>
+    </header>
+
+    <div class="divider">♡ ❄ ♡</div>
+
+    <main>
+      <article class="letter-card" id="letter">
+        <div class="letter-head">
+          <div class="small">A note for my favourite person</div>
+          <h2>Dear Aardra,</h2>
+          <div>✧･ﾟ: *✧･ﾟ:*　♡　*:･ﾟ✧*:･ﾟ✧</div>
+        </div>
+        <div class="letter-body">Merry Christmas, Aardra! ❤️
+
+I wanted to make something a little different for you this Christmas. It may only be a tiny website, but every little part of it was made thinking about you.
+
+I hope you know how much happiness you bring into my days. Even the simplest conversations with you can turn an ordinary moment into something I want to remember. Your presence makes life feel a little brighter, and I’m grateful for all the smiles, laughs, and memories we share.
+
+I don’t need a special day to appreciate you, but Christmas felt like the perfect excuse to remind you that you are important to me. I hope the coming days bring you peace, lovely surprises, big smiles, and all the little things that make your heart happy.
+
+Thank you for being you, Aardra. I hope we keep making beautiful memories together — one small moment at a time. And whenever you look back at this page, I hope it reminds you that someone was thinking of you and wanted to make you feel special.
+
+Merry Christmas, my favourite person. May your days be as lovely as the happiness you bring into mine. ❤️</div>
+        <div class="sign">With love,<br>Pranav ♡</div>
+      </article>
+
+      <section class="surprise">
+        <h2>One more little surprise... 🎁</h2>
+        <p class="script">There's a secret message waiting just for you.</p>
+        <button class="btn heart-btn" id="secretBtn">Reveal my secret message 💗</button>
+        <div class="secret" id="secret">
+          If I could choose one Christmas wish, it would be for more happy moments, more laughter, and more beautiful memories with you. You make my world brighter, Aardra. I'm really glad you're in my life. ❤️<br><br>
+          <span style="font-size:25px">♡ ♡ ♡</span>
+        </div>
+      </section>
+    </main>
+    <footer>Made with a little Christmas magic by Pranav · For Aardra ❤️<br>Tap the music button whenever you want a soft melody.</footer>
+  </div>
+
+  <script>
+    // Gentle falling snow
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 34; i++) {
+      const f = document.createElement('span');
+      f.className = 'flake';
+      f.textContent = Math.random() > .5 ? '❄' : '✧';
+      f.style.left = Math.random() * 100 + '%';
+      f.style.animationDuration = (7 + Math.random() * 10) + 's';
+      f.style.animationDelay = (-Math.random() * 15) + 's';
+      f.style.fontSize = (9 + Math.random() * 12) + 'px';
+      snow.appendChild(f);
+    }
+
+    const letter = document.getElementById('letter');
+    document.getElementById('openLetter').addEventListener('click', () => {
+      letter.classList.add('show');
+      letter.scrollIntoView({behavior:'smooth', block:'start'});
+      burstHearts(12);
+    });
+    document.getElementById('secretBtn').addEventListener('click', () => {
+      const secret = document.getElementById('secret');
+      secret.classList.toggle('show');
+      document.getElementById('secretBtn').textContent =
+        secret.classList.contains('show') ? 'Hide secret message ♡' : 'Reveal my secret message 💗';
+      if (secret.classList.contains('show')) burstHearts(24);
+    });
+
+    function burstHearts(count) {
+      const symbols = ['♡','♥','💗','✧'];
+      for (let i=0;i<count;i++) {
+        const h = document.createElement('span');
+        h.className = 'floating-heart';
+        h.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+        h.style.left = (5 + Math.random()*90) + 'vw';
+        h.style.fontSize = (16 + Math.random()*19) + 'px';
+        h.style.color = ['#e94b79','#ff8fab','#c9184a'][Math.floor(Math.random()*3)];
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),4700);
+      }
+    }
+
+    // Original soft melody synthesized in-browser (no copyrighted recording).
+    let audioCtx = null, melodyTimer = null, noteIndex = 0, musicOn = false;
+    const notes = [523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];
+    function playNote(freq) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.055,audioCtx.currentTime+0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.48);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime+0.5);
+    }
+    const musicBtn = document.getElementById('musicBtn');
+    musicBtn.addEventListener('click', async () => {
+      if (!musicOn) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) { musicBtn.textContent = 'Music is not supported here'; return; }
+        audioCtx = audioCtx || new AudioContext();
+        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        musicOn = true; musicBtn.textContent = 'Ⅱ Pause music'; musicBtn.setAttribute('aria-pressed','true');
+        playNote(notes[noteIndex++ % notes.length]);
+        melodyTimer = setInterval(()=>playNote(notes[noteIndex++ % notes.length]),520);
+      } else {
+        musicOn = false; clearInterval(melodyTimer);
+        musicBtn.textContent = '♫ Play soft music'; musicBtn.setAttribute('aria-pressed','false');
+      }
+    });
+  </script>
+</body>
+</html>
